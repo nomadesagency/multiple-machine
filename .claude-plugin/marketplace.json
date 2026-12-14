@@ -1,0 +1,16 @@
+{
+  "name": "multiple-machine",
+  "owner": { "name": "Nomades Agency", "url": "https://nomadesagency.com" },
+  "metadata": {
+    "description": "Keeps machine-specific setup in step across the computers you run Claude Code on.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "multiple-machine",
+      "source": "./",
+      "description": "One checklist for everything your cloud folder doesn't carry.",
+      "version": "1.0.0"
+    }
+  ]
+}
