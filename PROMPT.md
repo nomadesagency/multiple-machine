@@ -46,6 +46,9 @@ Fill in the **Machines** table in `SYNC.md`: one row per machine. Write this mac
 ## Step 5 · Add the rules to CLAUDE.md
 Append the contents of `.claude/multiple-machine/CLAUDE-section.md` to the project's `CLAUDE.md` (create the file if there is none; if it already has a "Machine Sync" section, stop and show it to me). Then delete `.claude/multiple-machine/CLAUDE-section.md`.
 
+## Step 5b · Codex too? (skip if no one uses Codex here)
+If the project root has an `AGENTS.md`, or I tell you I also use OpenAI Codex on this project: copy `template/AGENTS-section.md` (download it like Step 3, or copy it from the plugin root) and append it to `AGENTS.md` (create the file if there is none; if it already has a "Machine Sync" section, stop and show it to me). Codex has no session-start hook, so this section tells it to run the check by hand.
+
 ## Step 6 · Add the session-start check
 Add this hook to `.claude/settings.json` (the project's file, not `settings.local.json`: this file travels to the other machines):
 

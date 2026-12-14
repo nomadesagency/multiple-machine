@@ -1,6 +1,6 @@
 {
   "name": "multiple-machine",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "One checklist for everything your cloud folder doesn't carry. Keeps machine-specific setup (packages, CLI tools and logins, ~/.claude settings, OS permissions) in step across the computers you run Claude Code on.",
   "author": { "name": "Nomades Agency", "url": "https://nomadesagency.com" },
   "homepage": "https://github.com/nomadesagency/multiple-machine",

@@ -55,6 +55,10 @@ Read the instructions yourself first. It's a good habit to know what a text from
 
 **Your other machines:** once the cloud sync finishes, open the project in Claude Code and give Claude the path to `SYNC.md`. It writes that machine's hostname into the table and runs whatever is pending there.
 
+## Codex too
+
+If you also run OpenAI Codex on the project, setup appends a short section to `AGENTS.md`. Codex has no session-start hook, so the section tells it to run `sync_guard.py` by hand when a session starts, to end its reports with the same `Sync:` line, and never to run the protocol on its own.
+
 ## Day to day
 
 - You install or configure something. Claude's report ends with `Sync: SUGGESTION · Playwright Chromium · browser engines live in ~/Library/Caches, not in the project → if you approve, I'll add it to SYNC.md as S-005`. You say yes.
@@ -69,6 +73,7 @@ Read the instructions yourself first. It's a good habit to know what a text from
 | `template/SYNC.md` | `SYNC.md` (project root) | The checklist: machines table, protocol, open items, archive, item template |
 | `sync/sync_guard.py` | `.claude/multiple-machine/sync_guard.py` | The read-only session-start check |
 | `template/CLAUDE-section.md` | appended to `CLAUDE.md` | The rules Claude follows |
+| `template/AGENTS-section.md` | appended to `AGENTS.md` (Codex only) | The same rules for Codex, which has no session-start hook |
 | `PROMPT.md` | (not copied) | The setup instructions Claude follows |
 
 ## Requirements
@@ -89,7 +94,7 @@ Read the instructions yourself first. It's a good habit to know what a text from
 ## Good to know
 
 - If SYNC.md is edited on two machines at the same moment, the cloud service may leave a conflict copy (`SYNC (1).md`). Merge it by hand and delete the copy.
-- Machine names are yours to pick, and any number of machines works. A new machine joins by adding a row; Claude then walks through the Archive's "On a new machine" steps.
+- Machine names are yours to pick, and any number of machines works: `sync_guard.py` reads the list from the Machines table, nothing is hard-coded. A new machine joins by adding a row; Claude then walks through the Archive's "On a new machine" steps.
 - Secrets (API keys, passwords) never go into SYNC.md. An item can say where a key lives and how to check it, not the key itself.
 - Built for one person's machines. It wasn't designed for a team sharing one checklist.
 
